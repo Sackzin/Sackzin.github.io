@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Gerenciador de estoque | MOTO 7</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/admin.css?v=3">
+</head>
+<body class="admin-body">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="MOTO 7 — página inicial">
+      <picture>
+        <source srcset="/assets/logo/moto7-logo.webp" type="image/webp">
+        <img src="/assets/logo/moto7-logo.png" width="600" height="328" alt="MOTO 7 — logo">
+      </picture>
+    </a>
+    <a class="btn btn--ghost btn--sm" href="/">← Voltar ao site</a>
+  </div>
+</header>
+
+<main class="shell admin-main" id="conteudo">
+  <div class="admin-title">
+    <div>
+      <p class="eyebrow">Ferramenta local · Estoque MOTO 7</p>
+      <h1>Gerenciador <span class="h-em">de estoque.</span></h1>
+    </div>
+    <div class="admin-alert">
+      <b>As alterações ficam neste navegador.</b>
+      <p>Cadastre as motos e clique em <strong>Baixar pacote (ZIP)</strong>. O pacote traz o <code>motos.json</code> e as fotos em <code>assets/motos/</code>, prontos para publicar. O gerenciador não envia nada para servidor.</p>
+    </div>
+  </div>
+
+  <section class="admin-panel">
+    <div class="admin-toolbar">
+      <label class="admin-search">
+        <span>Pesquisar no estoque</span>
+        <input id="search" type="search" placeholder="Marca, modelo, ano…" autocomplete="off">
+      </label>
+      <div class="admin-toolbar-actions">
+        <span class="admin-count"><b id="bike-count">0</b> motos</span>
+        <button class="btn btn--ghost btn--sm" id="import-button" type="button">Importar JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+        <button class="btn btn--ghost btn--sm" id="export-button" type="button">Só o JSON</button>
+        <button class="btn btn--red btn--sm" id="export-zip" type="button">Baixar pacote (ZIP)</button>
+      </div>
+    </div>
+    <p class="admin-storage" id="storage-note"></p>
+  </section>
+
+  <section class="admin-editor">
+    <div class="admin-editor-heading">
+      <span id="form-mode">Nova motocicleta</span>
+      <button id="cancel-edit" class="link-button" type="button" hidden>Cancelar edição</button>
+    </div>
+    <form id="bike-form" novalidate>
+      <input name="id" type="hidden">
+      <div class="admin-grid">
+        <div class="field"><label for="a-marca">Marca <span class="req">*</span></label><input id="a-marca" name="marca" required maxlength="50" placeholder="Honda"><span class="field-error"></span></div>
+        <div class="field"><label for="a-modelo">Modelo <span class="req">*</span></label><input id="a-modelo" name="modelo" required maxlength="70" placeholder="CB 300F"><span class="field-error"></span></div>
+        <div class="field"><label for="a-versao">Versão</label><input id="a-versao" name="versao" maxlength="80" placeholder="Opcional"></div>
+        <div class="field"><label for="a-ano">Ano <span class="req">*</span></label><input id="a-ano" name="ano" type="number" min="1950" max="2027" required placeholder="2022"><span class="field-error"></span></div>
+        <div class="field"><label for="a-km">Quilometragem</label><input id="a-km" name="km" type="number" min="0" step="1" placeholder="Opcional"></div>
+        <div class="field"><label for="a-cilindrada">Cilindrada (cc)</label><input id="a-cilindrada" name="cilindrada" type="number" min="1" placeholder="Ex.: 300"></div>
+        <div class="field"><label for="a-cor">Cor</label><input id="a-cor" name="cor" maxlength="40" placeholder="Ex.: Vermelha"></div>
+        <div class="field"><label for="a-preco">Preço (R$)</label><input id="a-preco" name="preco" type="number" min="0" step="100" placeholder="Opcional"><span class="field-error"></span></div>
+        <div class="field"><label for="a-tipo">Tipo</label>
+          <select id="a-tipo" name="tipo">
+            <option value="">Não informar</option>
+            <option value="street">Street</option>
+            <option value="trail">Trail</option>
+            <option value="esportiva">Esportiva</option>
+            <option value="scooter">Scooter</option>
+            <option value="custom">Custom</option>
+            <option value="trabalho">Trabalho/Utilitária</option>
+            <option value="outra">Outra</option>
+          </select>
+        </div>
+        <div class="field"><label for="a-status">Status</label>
+          <select id="a-status" name="status">
+            <option value="disponivel">Disponível</option>
+            <option value="reservada">Reservada</option>
+            <option value="vendida">Vendida</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field"><label for="a-descricao">Descrição</label><textarea id="a-descricao" name="descricao" rows="3" maxlength="600" placeholder="Detalhes de conservação, revisões, acessórios."></textarea></div>
+
+      <div class="field">
+        <label for="a-fotos">Fotos (um caminho ou link por linha)</label>
+        <textarea id="a-fotos" name="fotos" rows="3" placeholder="/assets/motos/cb300f-1.jpg&#10;/assets/motos/cb300f-2.jpg"></textarea>
+        <span class="form-hint">Use caminhos como <code>/assets/motos/nome-1.jpg</code> para fotos que já estão publicadas. Para enviar fotos do celular, use o botão abaixo.</span>
+      </div>
+
+      <div class="admin-upload">
+        <label class="btn btn--ghost btn--sm" for="a-upload">Enviar fotos do computador</label>
+        <input id="a-upload" type="file" accept="image/*" multiple hidden>
+        <span class="form-hint" id="upload-note">As fotos são reduzidas e ficam salvas neste navegador até você baixar o pacote ZIP.</span>
+      </div>
+      <div class="admin-thumbs" id="photo-preview" aria-live="polite"></div>
+
+      <label class="admin-check"><input name="destaque" type="checkbox"> Mostrar em destaque na home</label>
+
+      <div class="admin-form-actions">
+        <button class="btn btn--red" id="save-bike" type="submit">Cadastrar motocicleta</button>
+        <button class="btn btn--ghost" id="reset-local" type="button">Descartar dados locais</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="admin-list-section">
+    <div class="admin-editor-heading"><span>Estoque cadastrado</span></div>
+    <div id="admin-list" class="admin-list"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/admin.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* MOTO 7 — gerenciador de estoque (/admin/) */
+.admin-body{padding-top:var(--header-h)}
+.admin-main{padding:34px 0 80px}
+.admin-title{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start;margin-bottom:28px}
+.admin-title h1{font-size:clamp(2rem,5vw,3.2rem)}
+.admin-alert{background:#1c1c1c;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--radius-sm);padding:16px 18px}
+.admin-alert b{display:block;font-size:.92rem;margin-bottom:6px}
+.admin-alert p{font-size:.82rem;color:var(--muted);margin:0;line-height:1.55}
+.admin-alert code{background:#2a2a2a;padding:1px 5px;border-radius:4px;color:#ffd9db;font-size:.8rem}
+.admin-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:22px}
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.admin-search{flex:1 1 260px;display:block}
+.admin-search span{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.admin-search input{width:100%;min-height:44px;padding:10px 12px;background:#101010;color:#fff;border:1px solid #3a3a3a;border-radius:8px}
+.admin-toolbar-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.admin-count{font-size:.8rem;color:var(--muted);margin-right:4px}
+.admin-count b{color:#fff;font-size:.95rem}
+.admin-storage{font-size:.76rem;color:var(--muted);margin:12px 0 0}
+
+.admin-editor,.admin-list-section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:22px}
+.admin-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.admin-editor-heading span{font-family:var(--head);text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:6px}
+.admin-check{display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--soft);margin:6px 0 14px;min-height:44px;cursor:pointer}
+.admin-check input{width:20px;height:20px;accent-color:var(--red)}
+.admin-form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.admin-upload{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 12px}
+.admin-upload .form-hint{margin:0}
+.admin-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.admin-thumbs:empty{display:none}
+.admin-thumb{position:relative;width:92px;height:70px;border-radius:8px;overflow:hidden;border:1px solid #3a3a3a;background:#0c0c0c}
+.admin-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;display:grid;place-items:center;background:rgba(0,0,0,.75);color:#fff;border:0;border-radius:4px;cursor:pointer;font-size:.85rem;line-height:1}
+.admin-thumb button:hover{background:var(--red)}
+
+.admin-list{display:grid;gap:10px}
+.admin-row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:#151515;border:1px solid var(--line-soft);border-radius:10px;padding:10px}
+.admin-row-photo{width:64px;height:52px;border-radius:6px;overflow:hidden;background:#0c0c0c;display:grid;place-items:center;font-family:var(--head);color:#555}
+.admin-row-photo img{width:100%;height:100%;object-fit:cover}
+.admin-row-title{font-weight:600;font-size:.93rem}
+.admin-row-meta{font-size:.76rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.admin-row-meta .pill{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid #3a3a3a;color:#ccc}
+.admin-row-meta .pill.disponivel{border-color:#1faa53;color:#7cf0a4}
+.admin-row-meta .pill.reservada{border-color:#d8a41f;color:#f4cd70}
+.admin-row-meta .pill.vendida{border-color:#555;color:#aaa}
+.admin-row-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.admin-row-actions button{min-height:44px;padding:0 11px;font-size:.74rem;background:#242424;border:1px solid #3a3a3a;border-radius:7px;color:#e2e2e2;cursor:pointer;transition:border-color .18s,background .18s}
+.admin-row-actions button:hover{border-color:#777;background:#2c2c2c}
+.admin-row-actions button[data-action="delete"]:hover{border-color:var(--red);color:#ff9aa1}
+.admin-empty{padding:28px;text-align:center;color:var(--muted);font-size:.9rem;border:1px dashed #3a3a3a;border-radius:10px}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1faa53;color:#fff;padding:12px 18px;border-radius:8px;font-size:.87rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .admin-title{grid-template-columns:1fr}
+  .admin-toolbar-actions{width:100%}
+  .admin-toolbar-actions .btn{flex:1 1 auto}
+  .admin-search input{font-size:16px}
+  .admin-row{grid-template-columns:52px 1fr;align-items:start}
+  .admin-row-photo{width:52px;height:52px}
+  .admin-row-actions{grid-column:1 / -1;justify-content:stretch}
+  .admin-row-actions button{flex:1}
+}
