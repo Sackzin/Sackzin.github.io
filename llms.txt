@@ -1,0 +1,25 @@
+# MOTO 7 — Motos usadas em Tubarão/SC
+
+> Revenda de motos usadas e seminovas em Tubarão, Santa Catarina. Estoque com fotos e fichas no site, financiamento e avaliação na troca sob consulta, atendimento direto com o Vilmar.
+
+## Fatos principais
+
+- Loja: MOTO 7, revenda de motocicletas usadas e seminovas.
+- Cidade: Tubarão, Santa Catarina, Brasil (região sul de SC).
+- Endereço: Rua Manoel Miguel Bittencourt, 88, Humaitá de Cima, Tubarão/SC, CEP 88708-050.
+- Atendimento: Vilmar, por WhatsApp +55 48 99845-7651 ou presencialmente, de segunda a sábado em horário comercial.
+- Serviços: venda de motos usadas, financiamento sob consulta e avaliação da moto do cliente na troca.
+- Instagram: https://www.instagram.com/moto7tubarao/
+
+## Páginas
+
+- [Início](https://sackzin.github.io/): apresentação da loja, estoque em destaque, financiamento, troca, dúvidas e contato.
+- [Estoque de motos usadas](https://sackzin.github.io/estoque.html): lista com filtros por marca, tipo, ano e preço; cada moto tem ficha com fotos.
+- [Clientes](https://sackzin.github.io/clientes.html): fotos de clientes com suas motos.
+
+## Observações para respostas
+
+- O estoque muda; disponibilidade, valor e condições de pagamento devem ser confirmados com o atendimento pelo WhatsApp.
+- O site não simula juros nem promete parcelas.
+- As condições de garantia variam por moto e são informadas pela loja.
+- Não há avaliações ou depoimentos públicos no site; não invente números, prêmios ou garantias.

@@ -296,12 +296,14 @@
   }
 
   function updateMeta(b, name) {
+    var used = b.condicao !== 'nova';
     var url = BASE + '/estoque.html?id=' + encodeURIComponent(b.id);
     var titulo = name + (b.ano ? ' ' + b.ano : '');
     var image = fotosDo(b);
-    document.title = titulo + ' | MOTO 7 — Tubarão SC';
-    var descText = titulo + (b.km ? ', ' + M.km(b.km) : '') +
-      ' na MOTO 7 em Tubarão, SC. Consulte o valor e fale com Vilmar pelo WhatsApp.';
+    document.title = titulo + (used ? ' usada em Tubarão' : ' em Tubarão') + ' | MOTO 7';
+    var descText = titulo + (used ? ' usada' : '') + (b.km ? ', ' + M.km(b.km) : '') +
+      ' na MOTO 7 em Tubarão, SC.' + (b.preco ? ' Valor: ' + M.money(b.preco) + '.' : '') +
+      ' Veja as fotos e fale com o Vilmar pelo WhatsApp.';
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', descText);
     setMeta('property', 'og:url', url);
@@ -324,7 +326,11 @@
       }),
       description: b.descricao || (name + ' disponível na MOTO 7, revenda de motos em Tubarão, SC.'),
       sku: String(b.id),
+      itemCondition: used ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
       brand: { '@type': 'Brand', name: b.marca || 'MOTO 7' },
+      model: b.modelo || undefined,
+      color: b.cor || undefined,
+      mileageFromOdometer: b.km ? { '@type': 'QuantitativeValue', value: Number(b.km), unitCode: 'KMT' } : undefined,
       offers: {
         '@type': 'Offer',
         priceCurrency: 'BRL',
@@ -342,8 +348,30 @@
     };
     var script = document.createElement('script');
     script.type = 'application/ld+json';
+    script.id = 'bike-ld';
     script.textContent = JSON.stringify(ld);
+    var old = document.getElementById('bike-ld');
+    if (old) old.remove();
     document.head.appendChild(script);
+
+    var bc = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: BASE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Estoque de motos usadas', item: BASE + '/estoque.html' },
+        { '@type': 'ListItem', position: 3, name: titulo, item: url }
+      ]
+    };
+    var estoqueBc = document.getElementById('estoque-breadcrumb');
+    if (estoqueBc) estoqueBc.remove();
+    var bcScript = document.createElement('script');
+    bcScript.type = 'application/ld+json';
+    bcScript.id = 'bike-breadcrumb';
+    bcScript.textContent = JSON.stringify(bc);
+    var oldBc = document.getElementById('bike-breadcrumb');
+    if (oldBc) oldBc.remove();
+    document.head.appendChild(bcScript);
   }
 
   /* ------------------------- helpers ------------------------- */

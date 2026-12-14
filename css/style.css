@@ -332,6 +332,12 @@ h1,h2{font-size:clamp(2.35rem,7vw,4.4rem)}
 .about-figure .stamp small{display:block;font-family:var(--body);font-size:.64rem;letter-spacing:.12em;font-weight:600;margin-top:4px}
 .about-copy h2{margin-bottom:16px}
 .about-copy p{color:var(--soft);font-size:.97rem}
+.about-copy h3{font-size:1.42rem;line-height:1.1;margin:26px 0 10px}
+.about-summary{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--radius-sm);background:#151515;padding:16px 18px;margin:18px 0 16px}
+.about-summary b{display:block;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;margin-bottom:8px}
+.about-summary ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.about-summary li{font-size:.88rem;color:var(--soft);position:relative;padding-left:18px}
+.about-summary li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--red)}
 .about-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .about-facts div{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:12px 14px}
 .about-facts b{display:block;font-family:var(--head);font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em}
