@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "yamaha-r3-2022",
+    "marca": "Yamaha",
+    "modelo": "R3",
+    "versao": "ABS",
+    "ano": 2022,
+    "km": 41000,
+    "cilindrada": 321,
+    "cor": "Azul metálico",
+    "tipo": "esportiva",
+    "status": "disponivel",
+    "destaque": true,
+    "fotos": [
+      "/assets/motos/r3-2022-1.jpg",
+      "/assets/motos/r3-2022-2.jpg",
+      "/assets/motos/r3-2022-3.jpg",
+      "/assets/motos/r3-2022-4.jpg",
+      "/assets/motos/r3-2022-5.jpg",
+      "/assets/motos/r3-2022-6.jpg"
+    ],
+    "descricao": "Esportiva de entrada da Yamaha, com motor bicilíndrico de 321 cm³, 42 cv, câmbio de 6 marchas e freios ABS. Suspensão dianteira invertida, painel digital e pilotagem esportiva que também encara o dia a dia. Consulte disponibilidade, valor e condições com o Vilmar."
+  }
+]

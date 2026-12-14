@@ -188,9 +188,9 @@ h1,h2{font-size:clamp(2.35rem,7vw,4.4rem)}
   position:absolute;top:12px;left:12px;z-index:2;font-size:.68rem;font-weight:600;letter-spacing:.08em;
   text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#2a2a2a;color:#ddd;border:1px solid #3a3a3a;
 }
-.bike-status.disponivel{background:rgba(31,170,83,.16);border-color:#1faa53;color:#7cf0a4}
-.bike-status.reservada{background:rgba(240,180,40,.15);border-color:#d8a41f;color:#f4cd70}
-.bike-status.vendida{background:rgba(255,255,255,.06);border-color:#555;color:#bbb}
+.bike-status.disponivel{background:#0f6b36;border-color:#0f6b36;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.bike-status.reservada{background:#8a6200;border-color:#8a6200;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.bike-status.vendida{background:rgba(10,10,10,.88);border-color:#555;color:#ddd}
 .bike-tag{position:absolute;top:12px;right:12px;z-index:2;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;padding:5px 9px;border-radius:4px;font-weight:600}
 .bike-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .bike-body h3{font-size:1.32rem;line-height:1.05;letter-spacing:.01em}
